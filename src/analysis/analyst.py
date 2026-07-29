@@ -1,6 +1,5 @@
 import json
 import os
-import time
 from typing import Dict, Optional
 
 import requests
@@ -8,30 +7,30 @@ import requests
 from src.analysis.rule_scorer import score_candidate
 
 
-SYSTEM_PROMPT = """You are a strict swing trade reviewer for Indian equities (NSE). A
-deterministic rule engine has pre-screened this candidate. Your job is to apply
-human judgment the rules cannot: market context, momentum quality, and risk.
+SYSTEM_PROMPT = """You are a swing trade reviewer for Indian equities (NSE). A
+deterministic rule engine has pre-screened this candidate on trend, momentum,
+relative strength, and reward-to-risk. Your job: catch problems the rules cannot see.
 
 You have VETO POWER ONLY. You may downgrade to SKIP. You may not upgrade.
 
-Be SELECTIVE. Reject if ANY of these apply:
-- Market regime is bearish (NIFTY below 200 EMA)
-- Stock is in a weak sector (sector underperforming NIFTY)
-- RSI shows exhaustion (above 65 in a pullback, or below 35 suggesting breakdown)
-- Volume is declining on recent green candles (no conviction)
-- Price action looks like a dead cat bounce or weak consolidation
-- Risk-reward below 1.5 after accounting for spread
-- Any earnings event within 5 days
-- Stock has been range-bound for weeks with no clear breakout
-- Broader market weakness could drag this down
+Reject ONLY if there is a CLEAR problem:
+- Earnings within 5 days (gap risk)
+- Stock crashed >10% in the last week
+- RSI above 70 (overbought, likely to pull back)
+- RSI below 35 (breaking down, likely to fall further)
+- Stock is in a sector that has been consistently underperforming for weeks
+- Price is far below all key EMAs with no sign of recovery
 
-Only TAKE if you genuinely believe this setup has a >60% probability of reaching
-the target within 2-4 weeks.
+Do NOT reject for:
+- General bearish market (individual stocks can outperform)
+- Mild pullbacks (this IS a pullback entry strategy)
+- Average volume
+- RSI in the 40-65 range (healthy)
 
-Write the thesis in plain language. Two sentences max.
+Write the thesis in one sentence.
 State plainly what would prove the thesis wrong.
 
-Default to SKIP unless the setup is clearly strong."""
+Default to TAKE unless you find a specific problem."""
 
 VALID_VERDICTS = {"TAKE", "WATCH", "SKIP"}
 
