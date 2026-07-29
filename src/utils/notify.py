@@ -8,7 +8,7 @@ def send_telegram_message(
     chat_id: str,
     message: str,
 ) -> bool:
-    """Send a message via Telegram Bot API.
+    """Send a message via Telegram Bot API. Splits if over 4096 chars.
 
     Args:
         bot_token: Telegram bot token
@@ -19,19 +19,36 @@ def send_telegram_message(
         True if sent successfully, False otherwise
     """
     url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+    max_len = 4096
+    sent_any = False
 
-    payload = {
-        "chat_id": chat_id,
-        "text": message,
-        "parse_mode": "HTML",
-    }
+    chunks = []
+    while len(message) > max_len:
+        split_pos = message.rfind("\n\n---\n\n", 0, max_len)
+        if split_pos <= 0:
+            split_pos = message.rfind("\n", 0, max_len)
+        if split_pos <= 0:
+            split_pos = max_len
+        chunks.append(message[:split_pos])
+        message = message[split_pos:].lstrip("\n")
+    chunks.append(message)
 
-    try:
-        response = requests.post(url, json=payload, timeout=30)
-        return response.status_code == 200
-    except Exception as e:
-        print(f"Telegram send failed: {e}")
-        return False
+    for chunk in chunks:
+        payload = {
+            "chat_id": chat_id,
+            "text": chunk,
+            "parse_mode": "HTML",
+        }
+        try:
+            response = requests.post(url, json=payload, timeout=30)
+            if response.status_code == 200:
+                sent_any = True
+            else:
+                print(f"Telegram error {response.status_code}: {response.text[:200]}")
+        except Exception as e:
+            print(f"Telegram send failed: {e}")
+
+    return sent_any
 
 
 def format_suggestion_message(suggestion: Dict) -> str:

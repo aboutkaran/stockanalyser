@@ -1,4 +1,4 @@
-from src.analysis.analyst import analyze_candidate, analyze_with_retry
+from src.analysis.analyst import analyze_with_retry
 from src.analysis.news_analyst import (
     search_web,
     fetch_nse_announcements,
@@ -25,7 +25,6 @@ from src.analysis.score import (
 )
 
 __all__ = [
-    "analyze_candidate",
     "analyze_with_retry",
     "search_web",
     "fetch_nse_announcements",

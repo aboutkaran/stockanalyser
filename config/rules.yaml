@@ -1,8 +1,8 @@
-version: v4
+version: v5
 
 account:
   size: 100000
-  risk_per_trade_pct: 0.02
+  risk_per_trade_pct: 0.01
   max_open_positions: 5
 
 gate2_eligibility:
@@ -11,21 +11,21 @@ gate2_eligibility:
   min_history_days: 200
 
 gate3_setup:
-  # Trend
-  rsi_min: 30
-  rsi_max: 75
-  pullback_min_pct: 0.5
-  pullback_max_pct: 12
-  min_relative_strength: 0.8
+  # Trend - tighter: only stocks in confirmed uptrend
+  rsi_min: 40
+  rsi_max: 70
+  pullback_min_pct: 2
+  pullback_max_pct: 8
+  min_relative_strength: 1.0
   
-  # Advanced indicators
-  min_adx: 10
-  min_vol_ratio: 0.4
-  max_bb_percent: 0.98
-  min_bb_percent: 0.02
+  # Advanced indicators - stronger trend required
+  min_adx: 15
+  min_vol_ratio: 0.6
+  max_bb_percent: 0.95
+  min_bb_percent: 0.05
 
 gate4_viability:
-  min_rr: 1.2
+  min_rr: 1.5
   atr_multiple: 1.5
   entry_band_pct: 0.0075
 
@@ -59,10 +59,10 @@ sanity:
   max_daily_move_pct: 20
 
 sector:
-  # Sector must be outperforming NIFTY by this much
-  min_sector_rs: 0.8
+  # Sector must be outperforming NIFTY
+  min_sector_rs: 1.0
   # Sector RSI must be above this
-  min_sector_rsi: 30
+  min_sector_rsi: 40
 
 news:
   # Skip stocks with negative news
@@ -73,7 +73,7 @@ news:
 llm:
   provider: gemini
   model: gemini-2.0-flash
-  max_candidates_per_run: 10
+  max_candidates_per_run: 5
 
 # Scoring weights for ranking candidates
 scoring:

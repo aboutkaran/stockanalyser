@@ -57,6 +57,8 @@ def main():
     mpin = os.environ.get("ANGEL_MPIN")
     totp_secret = os.environ.get("ANGEL_TOTP_SECRET")
     gemini_api_key = os.environ.get("GEMINI_API_KEY")
+    groq_api_key = os.environ.get("GROQ_API_KEY")
+    cerebras_api_key = os.environ.get("CEREBRAS_API_KEY")
     telegram_bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
     telegram_chat_id = os.environ.get("TELEGRAM_CHAT_ID")
 
@@ -232,7 +234,9 @@ def main():
     suggestions = []
     llm_vetoed = 0
 
-    if gemini_api_key:
+    has_llm = any([gemini_api_key, groq_api_key, cerebras_api_key])
+
+    if has_llm:
         for candidate in candidates_with_news:
             # Skip if earnings nearby
             if candidate.get("has_earnings_near"):
@@ -287,7 +291,7 @@ def main():
                 suggestions.append(suggestion)
                 llm_vetoed += 1
     else:
-        print("  No Gemini API key - skipping LLM analysis")
+        print("  No LLM API keys found - skipping LLM analysis")
 
     # Step 10: Log all candidates (including rejects)
     print("Step 10: Logging all candidates...")
@@ -306,8 +310,15 @@ def main():
     print("Step 12: Sending Telegram notification...")
     take_suggestions = [s for s in suggestions if s["verdict"] == "TAKE"]
 
+    # Sort by score (highest first) and limit to top 5
+    take_suggestions.sort(key=lambda x: x.get("score", 0), reverse=True)
+    max_suggestions = config.get("llm", {}).get("max_candidates_per_run", 5)
+    top_suggestions = take_suggestions[:max_suggestions]
+
+    print(f"  {len(take_suggestions)} TAKE candidates, sending top {len(top_suggestions)}")
+
     message = format_daily_digest(
-        take_suggestions,
+        top_suggestions,
         results["rejected"],
         results["quarantined"],
         True,
