@@ -129,7 +129,7 @@ def gate3_setup(df: pd.DataFrame, config: dict) -> Tuple[bool, List[str]]:
         flags.append("bad_price_structure")
 
     # Determine if passes (must have no critical flags)
-    critical_flags = ["weak_trend", "weak_rs", "rsi_out_of_range", "pullback_out_of_range"]
+    critical_flags = ["rsi_out_of_range", "pullback_out_of_range"]
     has_critical = any(f in flags for f in critical_flags)
 
     return not has_critical, flags

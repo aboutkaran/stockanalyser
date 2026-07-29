@@ -22,8 +22,12 @@ def compute_trade_plan(df: pd.DataFrame, config: dict) -> Optional[Dict]:
     last_row = df.iloc[-1]
     close = last_row["close"]
     atr14 = last_row.get("atr14")
-    swing_low_10d = last_row.get("swing_low_10d")
     high_20d = last_row.get("high_20d")
+
+    # Use last 10-day low if swing_low_10d is NaN
+    swing_low_10d = last_row.get("swing_low_10d")
+    if pd.isna(swing_low_10d):
+        swing_low_10d = df["low"].tail(10).min()
 
     # Skip if key indicators are missing
     if pd.isna(atr14) or pd.isna(swing_low_10d) or pd.isna(high_20d):

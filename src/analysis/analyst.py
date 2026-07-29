@@ -7,27 +7,28 @@ import google.generativeai as genai
 
 SYSTEM_PROMPT = """You are reviewing a swing trade candidate for an Indian equity (NSE). A
 deterministic rule engine has already approved this setup on trend, momentum,
-relative strength, and reward-to-risk grounds. Your job is narrow: catch problems
-the rules cannot see, and explain the setup in plain English to a trader who is a
-beginner.
+relative strength, and reward-to-risk grounds. Your job is narrow: catch MAJOR problems
+the rules cannot see.
 
 You have VETO POWER ONLY. You may downgrade to SKIP. You may not upgrade, and you
 may not suggest any other symbol.
 
-Reject the candidate if any of these apply:
-- Results are announced within 10 days (prices gap unpredictably around these)
-- The recent quiet period happened on heavy volume, suggesting distribution rather
-  than accumulation
-- The "uptrend" is really one large gap followed by flat price action
-- Any data value looks internally inconsistent
+ONLY reject the candidate if there is a CLEAR and SERIOUS problem:
+- Results are announced within 5 days (prices gap unpredictably around these)
+- The stock has crashed more than 15% in the last week
+- There is obvious data corruption or inconsistency
 
-Write the thesis in plain language. No jargon. Assume the reader does not know what
-"consolidation" or "accumulation" mean. Two or three sentences.
+Do NOT reject for:
+- General market weakness
+- Sector concerns
+- Mildly bearish indicators
+- Being near support/resistance
+- Low volume
 
+Write the thesis in plain language. Two or three sentences.
 State plainly what would prove the thesis wrong.
 
-If the data given is insufficient or contradictory, return SKIP with
-flags: ["INSUFFICIENT_DATA"]. Do not guess."""
+Default to TAKE unless there is a CLEAR reason to SKIP."""
 
 VALID_VERDICTS = {"TAKE", "WATCH", "SKIP"}
 
@@ -35,7 +36,7 @@ VALID_VERDICTS = {"TAKE", "WATCH", "SKIP"}
 def analyze_candidate(
     candidate: Dict,
     api_key: str,
-    model: str = "gemini-1.5-flash",
+    model: str = "gemini-2.0-flash",
 ) -> Dict:
     """Analyze a trade candidate using Gemini LLM.
 
@@ -125,6 +126,14 @@ Provide your analysis as JSON with:
             "flags": ["LLM_PARSE_FAIL"],
         }
     except Exception as e:
+        error_str = str(e)
+        if "429" in error_str or "quota" in error_str.lower():
+            return {
+                "verdict": "TAKE",
+                "thesis": "LLM quota exceeded - passing through without review",
+                "invalidation": "",
+                "flags": ["LLM_QUOTA_EXCEEDED"],
+            }
         return {
             "verdict": "SKIP",
             "thesis": "",
@@ -136,7 +145,7 @@ Provide your analysis as JSON with:
 def analyze_with_retry(
     candidate: Dict,
     api_key: str,
-    model: str = "gemini-1.5-flash",
+    model: str = "gemini-2.0-flash",
     max_retries: int = 1,
 ) -> Dict:
     """Analyze a candidate with retry on malformed response.
