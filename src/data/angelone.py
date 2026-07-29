@@ -70,7 +70,7 @@ class AngelOneDataSource(DataSource):
 
             params = {
                 "exchange": "NSE",
-                "symboltoken": symbol_token or "",
+                "symboltoken": str(symbol_token) if symbol_token else "",
                 "interval": "ONE_DAY",
                 "fromdate": fromdate,
                 "todate": todate,

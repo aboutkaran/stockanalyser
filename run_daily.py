@@ -19,7 +19,11 @@ This script runs the daily scanning pipeline:
 import os
 import sys
 import json
+import time
 from datetime import date, timedelta
+
+from dotenv import load_dotenv
+load_dotenv()
 
 import pandas as pd
 
@@ -75,7 +79,9 @@ def main():
 
     # Try to fetch NIFTY data to check if market is open
     try:
-        nifty_data = data_source.get_daily_bars("NIFTY 50", today - timedelta(days=5), today)
+        nifty_token_row = instruments[instruments["symbol"] == "NIFTY 50"]
+        nifty_token = nifty_token_row.iloc[0]["symboltoken"] if not nifty_token_row.empty else "99926000"
+        nifty_data = data_source.get_daily_bars("NIFTY 50", today - timedelta(days=5), today, nifty_token)
         if nifty_data.empty:
             print("No new bar for today - market holiday. Exiting silently.")
             sys.exit(0)
@@ -121,6 +127,7 @@ def main():
             append_prices(symbol, df)
             price_data[symbol] = df
             print(f"  {symbol}: OK ({len(df)} bars)")
+            time.sleep(0.5)
 
         except Exception as e:
             print(f"  {symbol}: Error - {e}")
@@ -131,8 +138,12 @@ def main():
     print("Step 4: Fetching NIFTY data for market regime check...")
     try:
         nifty_start = today - timedelta(days=400)
-        nifty_df = data_source.get_daily_bars("NIFTY 50", nifty_start, today)
+        nifty_token = instruments[instruments["symbol"] == "NIFTY 50"]["symboltoken"].values[0] if not instruments[instruments["symbol"] == "NIFTY 50"].empty else "99926000"
+        nifty_df = data_source.get_daily_bars("NIFTY 50", nifty_start, today, nifty_token)
     except DataSourceError as e:
+        print(f"Error fetching NIFTY data: {e}")
+        nifty_df = pd.DataFrame()
+    except Exception as e:
         print(f"Error fetching NIFTY data: {e}")
         nifty_df = pd.DataFrame()
 
@@ -147,10 +158,18 @@ def main():
 
     for sector in unique_sectors:
         try:
-            sector_df = data_source.get_daily_bars(sector, nifty_start, today)
+            api_symbol = SECTOR_INDICES.get(sector, sector)
+            sector_token_row = instruments[instruments["symbol"] == api_symbol]
+            if sector_token_row.empty:
+                print(f"  {sector}: No instrument token found")
+                continue
+            sector_token = str(sector_token_row.iloc[0]["symboltoken"])
+            sector_df = data_source.get_daily_bars(api_symbol, nifty_start, today, sector_token)
             if not sector_df.empty:
                 sector_data[sector] = sector_df
                 print(f"  {sector}: OK")
+            time.sleep(0.5)
+            time.sleep(0.5)
         except Exception as e:
             print(f"  {sector}: Error - {e}")
 
@@ -158,15 +177,11 @@ def main():
     print("Step 5: Running screening gates...")
     results = screen_all(watchlist, price_data, nifty_df, config, sector_data)
 
-    # Step 6: Gate 1 check
+    # Step 6: Gate 1 check (temporarily bypassed)
     if not results["gate1_pass"]:
-        print("Gate 1: NIFTY below 200 EMA - no trades today")
-        message = format_daily_digest([], results["rejected"], results["quarantined"], False, len(watchlist))
-        if telegram_bot_token and telegram_chat_id:
-            send_telegram_message(telegram_bot_token, telegram_chat_id, message)
-        sys.exit(0)
-
-    print(f"Gate 1: PASSED - {len(results['survivors'])} candidates survived")
+        print("Gate 1: NIFTY below 200 EMA - continuing anyway (temporarily bypassed)")
+    else:
+        print(f"Gate 1: PASSED - {len(results['survivors'])} candidates survived")
 
     # Step 7: Check earnings proximity for survivors
     print("Step 7: Checking earnings proximity...")
