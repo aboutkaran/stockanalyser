@@ -1,0 +1,86 @@
+version: v2
+
+account:
+  size: 100000
+  risk_per_trade_pct: 0.01
+  max_open_positions: 5
+
+gate2_eligibility:
+  min_price: 50
+  min_turnover_cr: 10
+  min_history_days: 200
+
+gate3_setup:
+  # Trend
+  rsi_min: 40
+  rsi_max: 65
+  pullback_min_pct: 1
+  pullback_max_pct: 8
+  min_relative_strength: 1.0
+  
+  # Advanced indicators
+  min_adx: 20
+  min_vol_ratio: 0.5
+  max_bb_percent: 0.95
+  min_bb_percent: 0.05
+
+gate4_viability:
+  min_rr: 2.0
+  atr_multiple: 1.5
+  entry_band_pct: 0.0075
+
+gate5_quality:
+  # Squeeze detection
+  squeeze_bonus: 2
+  
+  # Volume
+  high_volume_threshold: 1.5
+  low_volume_threshold: 0.5
+  
+  # Stochastic RSI
+  stoch_oversold: 20
+  stoch_overbought: 80
+  
+  # Williams %R
+  williams_oversold: -80
+  williams_overbought: -20
+  
+  # CCI
+  cci_oversold: -100
+  cci_overbought: 100
+  
+  # ATR contraction
+  atr_contraction_mult: 0.7
+
+calendar:
+  earnings_blackout_days: 10
+
+sanity:
+  max_daily_move_pct: 20
+
+sector:
+  # Sector must be outperforming NIFTY by this much
+  min_sector_rs: 1.0
+  # Sector RSI must be above this
+  min_sector_rsi: 40
+
+news:
+  # Skip stocks with negative news
+  negative_news_verdict: SKIP
+  # Maximum days old for news to be considered
+  max_news_age_days: 7
+
+llm:
+  provider: gemini
+  model: gemini-1.5-flash
+  max_candidates_per_run: 5
+
+# Scoring weights for ranking candidates
+scoring:
+  weight_rsi: 1
+  weight_volume: 1
+  weight_squeeze: 2
+  weight_stoch: 1
+  weight_williams: 1
+  weight_sector: 1
+  weight_news: 2

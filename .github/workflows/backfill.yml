@@ -1,0 +1,95 @@
+name: Backfill History
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: 'Comma-separated list of symbols to backfill (leave empty for all)'
+        required: false
+        default: ''
+      start_date:
+        description: 'Start date (YYYY-MM-DD)'
+        required: true
+        default: '2024-01-01'
+      end_date:
+        description: 'End date (YYYY-MM-DD)'
+        required: true
+        default: '2026-12-31'
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Run backfill
+        env:
+          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
+          ANGEL_CLIENT_CODE: ${{ secrets.ANGEL_CLIENT_CODE }}
+          ANGEL_MPIN: ${{ secrets.ANGEL_MPIN }}
+          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
+        run: |
+          python -c "
+          from datetime import date
+          from src.angelone import AngelOneDataSource
+          from src.store import load_watchlist, load_instruments, append_prices
+          import os
+          
+          api_key = os.environ['ANGEL_API_KEY']
+          client_code = os.environ['ANGEL_CLIENT_CODE']
+          mpin = os.environ['ANGEL_MPIN']
+          totp_secret = os.environ['ANGEL_TOTP_SECRET']
+          
+          data_source = AngelOneDataSource(api_key, client_code, mpin, totp_secret)
+          data_source.authenticate()
+          
+          watchlist = load_watchlist()
+          instruments = load_instruments()
+          
+          start = date.fromisoformat('${{ github.event.inputs.start_date }}')
+          end = date.fromisoformat('${{ github.event.inputs.end_date }}')
+          
+          symbols_input = '${{ github.event.inputs.symbols }}'
+          if symbols_input:
+              symbols = [s.strip() for s in symbols_input.split(',')]
+          else:
+              symbols = watchlist
+          
+          for symbol in symbols:
+              print(f'Backfilling {symbol}...')
+              instrument = instruments[instruments['symbol'] == symbol]
+              if instrument.empty:
+                  print(f'  No instrument token for {symbol}')
+                  continue
+              
+              token = instrument.iloc[0]['symboltoken']
+              df = data_source.get_daily_bars(symbol, start, end, token)
+              
+              if not df.empty:
+                  append_prices(symbol, df)
+                  print(f'  Added {len(df)} bars')
+              else:
+                  print(f'  No data returned')
+          "
+      
+      - name: Commit changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/*.csv
+          git diff --staged --quiet || git commit -m "Backfill: ${{ github.event.inputs.start_date }} to ${{ github.event.inputs.end_date }}"
+          git push
