@@ -19,6 +19,8 @@ on:
 jobs:
   backfill:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     
     steps:
       - name: Checkout repository
@@ -45,8 +47,8 @@ jobs:
         run: |
           python -c "
           from datetime import date
-          from src.angelone import AngelOneDataSource
-          from src.store import load_watchlist, load_instruments, append_prices
+          from src.data.angelone import AngelOneDataSource
+          from src.data.store import load_watchlist, load_instruments, append_prices
           import os
           
           api_key = os.environ['ANGEL_API_KEY']
@@ -76,7 +78,7 @@ jobs:
                   print(f'  No instrument token for {symbol}')
                   continue
               
-              token = instrument.iloc[0]['symboltoken']
+              token = str(instrument.iloc[0]['symboltoken'])
               df = data_source.get_daily_bars(symbol, start, end, token)
               
               if not df.empty:
