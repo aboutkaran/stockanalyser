@@ -13,7 +13,7 @@ def format_entry_signal(setup: Dict) -> str:
     rr = setup.get("rr", 0)
     qty = setup.get("qty", 0)
     setup_type = setup.get("setup_type", "")
-    thesis = setup.get("thesis", "")
+    thesis = setup.get("llm_thesis", "") or setup.get("thesis", "")
 
     return f"""🎯 <b>BUY: {symbol}</b> at ₹{close:.0f}
 
