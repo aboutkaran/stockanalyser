@@ -42,6 +42,8 @@ from src.analysis.sector import get_stock_sector, SECTOR_INDICES
 from src.strategy.journal import create_suggestion, create_skip_suggestion, save_suggestions
 from src.analysis.score import grade_suggestions
 from src.utils.notify import send_telegram_message, format_daily_digest
+from src.utils.journal import log_entry
+from src.utils.obsidian_reports import generate_dashboard, generate_daily_report, format_telegram_dashboard
 
 
 def main():
@@ -303,6 +305,25 @@ def main():
 
     save_suggestions(suggestions)
 
+    # Step 10b: Log TAKE suggestions to journal
+    print("Step 10b: Logging TAKE suggestions to journal...")
+    for suggestion in suggestions:
+        if suggestion.get("verdict") == "TAKE":
+            log_entry(
+                symbol=suggestion["symbol"],
+                source="swing",
+                entry_price=suggestion.get("close", 0),
+                qty=suggestion.get("qty", 0),
+                stop=suggestion.get("stop", 0),
+                target=suggestion.get("target", 0),
+                thesis=suggestion.get("thesis", ""),
+            )
+
+    # Step 10c: Generate reports
+    print("Step 10c: Generating reports...")
+    generate_dashboard()
+    generate_daily_report(today)
+
     # Step 11: Grade past suggestions
     print("Step 11: Grading past suggestions...")
     new_outcomes = grade_suggestions(data_source)
@@ -318,6 +339,7 @@ def main():
 
     print(f"  {len(take_suggestions)} TAKE candidates, sending top {len(top_suggestions)}")
 
+    # Send daily digest with suggestions
     message = format_daily_digest(
         top_suggestions,
         results["rejected"],
@@ -326,16 +348,21 @@ def main():
         len(watchlist),
     )
 
+    # Send beautiful dashboard
+    dashboard_msg = format_telegram_dashboard()
+
     if telegram_bot_token and telegram_chat_id:
         send_telegram_message(telegram_bot_token, telegram_chat_id, message)
+        send_telegram_message(telegram_bot_token, telegram_chat_id, dashboard_msg)
     else:
         print("No Telegram credentials - printing message instead:")
         print(message)
+        print(dashboard_msg)
 
     # Step 13: Git commit changes
     print("Step 13: Committing changes...")
     try:
-        os.system("git add data/*.csv")
+        os.system("git add data/*.csv Trading/")
         os.system(f'git commit -m "Daily scan: {today}"')
         os.system("git push")
     except Exception as e:

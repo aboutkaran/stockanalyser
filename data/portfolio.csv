@@ -1,0 +1,4 @@
+id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,status,exit_date,exit_price,pnl_amount,pnl_pct,thesis
+2026-07-27-SBIN-swing,SBIN,EXIT,swing,2026-07-27,785,50,765,830,100000.0,CLOSED,2026-08-01,830.0,2250.0,5.73,Strong pullback
+2026-07-27-ITC-intraday,ITC,EXIT,intraday,2026-07-27,462,83,450,490,100000.0,CLOSED,2026-08-01,488.0,2158.0,5.63,Pullback setup
+2026-07-28-WIPRO-swing,WIPRO,EXIT,swing,2026-07-28,480,85,468,510,100000.0,CLOSED,2026-08-01,468.0,-1020.0,-2.5,Breakout

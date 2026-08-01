@@ -27,6 +27,8 @@ from src.strategy.intraday_screener import find_entry_setups, check_exit_signals
 from src.analysis.intraday_analyst import analyze_entry, analyze_exit
 from src.utils.notify import send_telegram_message
 from src.utils.intraday_notify import format_intraday_digest
+from src.utils.journal import log_entry, log_exit
+from src.utils.obsidian_reports import generate_dashboard, generate_daily_report, format_telegram_dashboard
 
 
 def load_intraday_config():
@@ -156,6 +158,18 @@ def main():
     exits = [s for s in exit_signals if s.get("action") == "EXIT"]
     holds = [s for s in exit_signals if s.get("action") == "HOLD"]
 
+    # Log exits to journal
+    print("  Logging exits to journal...")
+    for exit_signal in exits:
+        symbol = exit_signal.get("symbol", "")
+        # Find the open position for this symbol
+        from src.utils.journal import get_open_positions
+        open_pos = get_open_positions()
+        matching = open_pos[open_pos["symbol"] == symbol]
+        if not matching.empty:
+            trade_id = matching.iloc[0]["id"]
+            log_exit(trade_id, exit_signal.get("current_price", 0))
+
     # Step 5: Entry Scan
     print("Step 5: Running entry scan...")
     setups = find_entry_setups(candidates, config)
@@ -174,15 +188,36 @@ def main():
     approved_setups = approved_setups[:config.get("llm", {}).get("max_candidates", 3)]
     print(f"  {len(approved_setups)} entries approved by LLM")
 
+    # Log entries to journal
+    print("  Logging entries to journal...")
+    for setup in approved_setups:
+        log_entry(
+            symbol=setup["symbol"],
+            source="intraday",
+            entry_price=setup.get("close", 0),
+            qty=setup.get("qty", 0),
+            stop=setup.get("stop", 0),
+            target=setup.get("target", 0),
+            thesis=setup.get("llm_thesis", ""),
+        )
+
     # Step 6: Send Telegram
     print("Step 6: Sending Telegram notification...")
     message = format_intraday_digest(exits, holds, approved_setups, len(watchlist))
 
+    # Generate reports
+    print("  Generating reports...")
+    generate_dashboard()
+    generate_daily_report()
+    dashboard_msg = format_telegram_dashboard()
+
     if telegram_bot_token and telegram_chat_id:
         send_telegram_message(telegram_bot_token, telegram_chat_id, message)
+        send_telegram_message(telegram_bot_token, telegram_chat_id, dashboard_msg)
     else:
         print("No Telegram credentials - printing message:")
         print(message)
+        print(dashboard_msg)
 
     # Step 7: Log
     print("Step 7: Logging signals...")
@@ -210,13 +245,24 @@ def main():
 
     if log_data:
         log_df = pd.DataFrame(log_data)
-        log_exists = os.path.exists("data/intraday_signals.csv")
-        log_df.to_csv("data/intraday_signals.csv", mode="a", header=not log_exists, index=False)
+        log_path = "data/intraday_signals.csv"
+
+        # Dedup: check for existing entries today
+        if os.path.exists(log_path):
+            existing = pd.read_csv(log_path)
+            existing["date"] = pd.to_datetime(existing["date"]).dt.date
+            today_date = today
+            # Remove existing entries for today (will be re-added)
+            existing = existing[existing["date"] != today_date]
+            log_df = pd.concat([existing, log_df], ignore_index=True)
+            log_df.to_csv(log_path, index=False)
+        else:
+            log_df.to_csv(log_path, index=False)
 
     # Step 8: Git commit
     print("Step 8: Committing changes...")
     try:
-        os.system("git add data/*.csv")
+        os.system("git add data/*.csv Trading/")
         os.system(f'git commit -m "Intraday scan: {today}"')
         os.system("git push")
     except Exception as e:

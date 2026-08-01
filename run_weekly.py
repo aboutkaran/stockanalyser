@@ -16,6 +16,11 @@ from src.data.datasource import DataSourceError
 from src.data.store import load_config, load_outcomes
 from src.analysis.score import grade_suggestions, compute_weekly_stats
 from src.utils.notify import send_telegram_message, format_weekly_digest
+from src.utils.obsidian_reports import (
+    generate_weekly_report, generate_monthly_report,
+    format_telegram_weekly, format_telegram_monthly,
+)
+from src.utils.journal import load_portfolio
 
 
 def main():
@@ -58,16 +63,42 @@ def main():
     print("Step 4: Sending weekly digest...")
     message = format_weekly_digest(stats)
 
+    # Generate weekly and monthly reports
+    print("Step 4b: Generating weekly and monthly reports...")
+    today = date.today()
+    week_num = today.isocalendar()[1]
+    year = today.year
+
+    weekly_path = generate_weekly_report(today)
+    monthly_path = generate_monthly_report(today)
+
+    # Generate beautiful Telegram weekly report
+    df = load_portfolio()
+    from datetime import timedelta
+    start = today - timedelta(days=today.weekday())
+    end = start + timedelta(days=6)
+    week_trades = df[(df["entry_date"] >= start) & (df["entry_date"] <= end)]
+    telegram_weekly = format_telegram_weekly(week_num, year, week_trades)
+
+    # Generate beautiful Telegram monthly report
+    month_start = today.replace(day=1)
+    month_trades = df[(df["entry_date"] >= month_start) & (df["entry_date"] <= today)]
+    telegram_monthly = format_telegram_monthly(today.strftime("%B"), month_trades)
+
     if telegram_bot_token and telegram_chat_id:
         send_telegram_message(telegram_bot_token, telegram_chat_id, message)
+        send_telegram_message(telegram_bot_token, telegram_chat_id, telegram_weekly)
+        send_telegram_message(telegram_bot_token, telegram_chat_id, telegram_monthly)
     else:
         print("No Telegram credentials - printing message instead:")
         print(message)
+        print(telegram_weekly)
+        print(telegram_monthly)
 
     # Step 5: Git commit changes
     print("Step 5: Committing changes...")
     try:
-        os.system("git add data/*.csv")
+        os.system("git add data/*.csv Trading/")
         os.system(f'git commit -m "Weekly digest: {date.today()}"')
         os.system("git push")
     except Exception as e:
