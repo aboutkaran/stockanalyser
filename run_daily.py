@@ -265,6 +265,7 @@ def main():
             # Run LLM analysis
             print(f"  Analyzing {candidate['symbol']}...")
             analysis = analyze_with_retry(candidate, gemini_api_key)
+            time.sleep(1)  # Rate limit: avoid hitting Groq TPM cap
 
             # Combine flags
             all_flags = candidate.get("gate_flags", []) + analysis.get("flags", []) + candidate.get("news_flags", [])
