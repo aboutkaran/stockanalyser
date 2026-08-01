@@ -1,0 +1,35 @@
+version: v1
+
+account:
+  size: 100000
+  risk_per_trade_pct: 0.01
+  max_positions: 5
+
+entry:
+  pullback_rsi_min: 40
+  pullback_rsi_max: 60
+  pullback_min_pct: 2
+  pullback_max_pct: 8
+  min_adx: 15
+  min_vol_ratio: 0.6
+  breakout_vol_ratio: 1.5
+  breakout_rsi_min: 55
+  min_rr: 2.0
+  atr_stop_multiple: 1.5
+  min_turnover_cr: 10
+  min_price: 50
+
+exit:
+  overbought_rsi: 70
+  weak_rsi: 35
+  min_hold_days: 1
+  max_hold_days: 5
+
+sector:
+  min_sector_rs: 0.9
+  min_sector_rsi: 35
+
+llm:
+  provider: groq
+  model: llama-3.3-70b-versatile
+  max_candidates: 3
