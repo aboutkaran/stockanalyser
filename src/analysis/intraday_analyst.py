@@ -26,8 +26,9 @@ Do NOT reject for:
 - Mild pullbacks (this IS a pullback entry)
 - RSI in 40-60 range (healthy)
 
+Write the thesis in 2-3 sentences: why this setup looks good, what the technical picture shows, and what could go wrong.
 Default to TAKE unless there is a clear problem.
-Reply with JSON: {"verdict": "TAKE" or "SKIP", "thesis": "one sentence", "invalidation": "what kills it"}"""
+Reply with JSON: {"verdict": "TAKE" or "SKIP", "thesis": "2-3 sentence explanation", "invalidation": "what kills it"}"""
 
 EXIT_PROMPT = """You are reviewing a stock that was suggested for a 2-3 day hold.
 The stock was suggested at a certain price and you need to decide: should the user EXIT or HOLD?
@@ -46,7 +47,8 @@ Rules:
 - HOLD if: trend intact, RSI 40-65, price above key EMAs
 - Consider EXIT if: profit > 3% and momentum slowing
 
-Reply with JSON: {{"action": "EXIT" or "HOLD", "reason": "one sentence"}}"""
+Write 2-3 sentences: current technical picture, why to hold or exit, and what to watch.
+Reply with JSON: {{"action": "EXIT" or "HOLD", "reason": "2-3 sentence explanation"}}"""
 
 
 def _parse_llm_response(text: str) -> Optional[Dict]:
