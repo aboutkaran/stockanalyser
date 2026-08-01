@@ -182,21 +182,22 @@ def analyze_with_retry(
     max_retries: int = 1,
 ) -> Dict:
     for attempt in range(max_retries + 1):
-        # Try Gemini first
-        result = _try_gemini(candidate, api_key, model)
-        if result and "LLM_PARSE_FAIL" not in result.get("flags", []):
-            return result
-
-        # Gemini failed — try Groq
+        # Try Groq first (fast, generous free tier)
         result = _try_groq(candidate)
         if result and "LLM_PARSE_FAIL" not in result.get("flags", []):
-            result["flags"] = result.get("flags", []) + ["GROQ_FALLBACK"]
+            result["flags"] = result.get("flags", []) + ["GROQ"]
             return result
 
         # Groq failed — try Cerebras
         result = _try_cerebras(candidate)
         if result and "LLM_PARSE_FAIL" not in result.get("flags", []):
-            result["flags"] = result.get("flags", []) + ["CEREBRAS_FALLBACK"]
+            result["flags"] = result.get("flags", []) + ["CEREBRAS"]
+            return result
+
+        # Cerebras failed — try Gemini
+        result = _try_gemini(candidate, api_key, model)
+        if result and "LLM_PARSE_FAIL" not in result.get("flags", []):
+            result["flags"] = result.get("flags", []) + ["GEMINI"]
             return result
 
         # All LLMs failed — use rule-based scorer

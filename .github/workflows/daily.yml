@@ -2,8 +2,8 @@ name: Daily Scan
 
 on:
   schedule:
-    # 10:45 UTC = 16:15 IST, weekdays only
-    - cron: '45 10 * * 1-5'
+    # 10:30 UTC = 16:00 IST, weekdays (Mon-Fri)
+    - cron: '30 10 * * 1-5'
   workflow_dispatch:
 
 jobs:
@@ -35,6 +35,8 @@ jobs:
           ANGEL_MPIN: ${{ secrets.ANGEL_MPIN }}
           ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python run_daily.py
