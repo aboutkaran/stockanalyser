@@ -1,8 +1,8 @@
 ---
-updated: 2026-08-03
+updated: 2026-08-04
 capital: 103388
 pnl_pct: 3.39
-open_positions: 11
+open_positions: 12
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -17,19 +17,20 @@ tags: [trading, dashboard]
 
 | Stock | Entry | Current | P&L | Days | Stop | Target |
 |:------|------:|--------:|----:|-----:|-----:|-------:|
-| SBIN | ₹1041 | — | — | 0 | ₹1014 | ₹1096 |
-| ITC | ₹286 | — | — | 0 | ₹279 | ₹301 |
-| MARUTI | ₹14153 | — | — | 0 | ₹13690 | ₹15080 |
-| HINDUNILVR | ₹0 | — | — | 0 | ₹2048 | ₹2480 |
-| NTPC | ₹0 | — | — | 0 | ₹339 | ₹414 |
-| SBIN | ₹0 | — | — | 0 | ₹1007 | ₹1121 |
-| SUNPHARMA | ₹0 | — | — | 0 | ₹1916 | ₹2047 |
-| POWERGRID | ₹0 | — | — | 0 | ₹280 | ₹325 |
-| HDFCLIFE | ₹0 | — | — | 0 | ₹541 | ₹746 |
-| ITC | ₹0 | — | — | 0 | ₹279 | ₹318 |
-| ICICIPRULI | ₹0 | — | — | 0 | ₹502 | ₹572 |
+| SBIN | ₹1041 | — | — | 1 | ₹1014 | ₹1096 |
+| ITC | ₹286 | — | — | 1 | ₹279 | ₹301 |
+| MARUTI | ₹14153 | — | — | 1 | ₹13690 | ₹15080 |
+| HINDUNILVR | ₹0 | — | — | 1 | ₹2048 | ₹2480 |
+| NTPC | ₹0 | — | — | 1 | ₹339 | ₹414 |
+| SBIN | ₹0 | — | — | 1 | ₹1007 | ₹1121 |
+| SUNPHARMA | ₹0 | — | — | 1 | ₹1916 | ₹2047 |
+| POWERGRID | ₹0 | — | — | 1 | ₹280 | ₹325 |
+| HDFCLIFE | ₹0 | — | — | 1 | ₹541 | ₹746 |
+| ITC | ₹0 | — | — | 1 | ₹279 | ₹318 |
+| ICICIPRULI | ₹0 | — | — | 1 | ₹502 | ₹572 |
+| ICICIPRULI | ₹508 | — | — | 0 | ₹490 | ₹543 |
 
-> [!info] Exposure: ₹104,453 (101.0% of capital)
+> [!info] Exposure: ₹132,884 (128.5% of capital)
 
 ## Recent Trades
 
