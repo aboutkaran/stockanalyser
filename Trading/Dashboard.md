@@ -2,7 +2,7 @@
 updated: 2026-08-04
 capital: 103388
 pnl_pct: 3.39
-open_positions: 12
+open_positions: 19
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -29,6 +29,13 @@ tags: [trading, dashboard]
 | ITC | ₹0 | — | — | 1 | ₹279 | ₹318 |
 | ICICIPRULI | ₹0 | — | — | 1 | ₹502 | ₹572 |
 | ICICIPRULI | ₹508 | — | — | 0 | ₹490 | ₹543 |
+| NTPC | ₹0 | — | — | 0 | ₹339 | ₹414 |
+| SBIN | ₹0 | — | — | 0 | ₹1007 | ₹1121 |
+| UPL | ₹0 | — | — | 0 | ₹577 | ₹683 |
+| ICICIPRULI | ₹0 | — | — | 0 | ₹490 | ₹572 |
+| AXISBANK | ₹0 | — | — | 0 | ₹1208 | ₹1400 |
+| ITC | ₹0 | — | — | 0 | ₹279 | ₹318 |
+| INFY | ₹0 | — | — | 0 | ₹1104 | ₹1728 |
 
 > [!info] Exposure: ₹132,884 (128.5% of capital)
 
