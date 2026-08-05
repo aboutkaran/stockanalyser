@@ -2,7 +2,7 @@
 updated: 2026-08-05
 capital: 103388
 pnl_pct: 3.39
-open_positions: 21
+open_positions: 23
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -38,6 +38,8 @@ tags: [trading, dashboard]
 | INFY | ₹0 | — | — | 1 | ₹1104 | ₹1728 |
 | BHARTIARTL | ₹1961 | — | — | 0 | ₹1905 | ₹2073 |
 | BRITANNIA | ₹5467 | — | — | 0 | ₹5309 | ₹5782 |
+| POWERGRID | ₹0 | — | — | 0 | ₹280 | ₹325 |
+| WIPRO | ₹0 | — | — | 0 | ₹181 | ₹213 |
 
 > [!info] Exposure: ₹199,027 (192.5% of capital)
 
