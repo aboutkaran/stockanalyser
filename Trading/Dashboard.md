@@ -2,7 +2,7 @@
 updated: 2026-08-06
 capital: 103388
 pnl_pct: 3.39
-open_positions: 23
+open_positions: 25
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -40,6 +40,8 @@ tags: [trading, dashboard]
 | BRITANNIA | ₹5467 | — | — | 1 | ₹5309 | ₹5782 |
 | POWERGRID | ₹0 | — | — | 1 | ₹280 | ₹325 |
 | WIPRO | ₹0 | — | — | 1 | ₹181 | ₹213 |
+| NTPC | ₹0 | — | — | 0 | ₹339 | ₹414 |
+| HDFCLIFE | ₹0 | — | — | 0 | ₹528 | ₹746 |
 
 > [!info] Exposure: ₹199,027 (192.5% of capital)
 
