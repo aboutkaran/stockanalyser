@@ -2,7 +2,7 @@
 updated: 2026-08-07
 capital: 103388
 pnl_pct: 3.39
-open_positions: 26
+open_positions: 35
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -43,6 +43,15 @@ tags: [trading, dashboard]
 | NTPC | ₹0 | — | — | 1 | ₹339 | ₹414 |
 | HDFCLIFE | ₹0 | — | — | 1 | ₹528 | ₹746 |
 | BAJAJFINSV | ₹2009 | — | — | 0 | ₹1938 | ₹2152 |
+| ICICIBANK | ₹0 | — | — | 0 | ₹1411 | ₹1480 |
+| ADANIENT | ₹0 | — | — | 0 | ₹2958 | ₹3245 |
+| BRITANNIA | ₹0 | — | — | 0 | ₹5331 | ₹5892 |
+| KOTAKBANK | ₹0 | — | — | 0 | ₹381 | ₹414 |
+| ITC | ₹0 | — | — | 0 | ₹279 | ₹318 |
+| ICICIPRULI | ₹0 | — | — | 0 | ₹499 | ₹572 |
+| AXISBANK | ₹0 | — | — | 0 | ₹1208 | ₹1400 |
+| ASIANPAINT | ₹0 | — | — | 0 | ₹2651 | ₹2864 |
+| BAJAJFINSV | ₹0 | — | — | 0 | ₹1930 | ₹2118 |
 
 > [!info] Exposure: ₹225,148 (217.8% of capital)
 
