@@ -2,7 +2,7 @@
 updated: 2026-08-10
 capital: 103388
 pnl_pct: 3.39
-open_positions: 35
+open_positions: 41
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -52,6 +52,12 @@ tags: [trading, dashboard]
 | AXISBANK | ₹0 | — | — | 3 | ₹1208 | ₹1400 |
 | ASIANPAINT | ₹0 | — | — | 3 | ₹2651 | ₹2864 |
 | BAJAJFINSV | ₹0 | — | — | 3 | ₹1930 | ₹2118 |
+| ICICIBANK | ₹0 | — | — | 0 | ₹1408 | ₹1480 |
+| HDFCLIFE | ₹0 | — | — | 0 | ₹528 | ₹746 |
+| ITC | ₹0 | — | — | 0 | ₹279 | ₹318 |
+| WIPRO | ₹0 | — | — | 0 | ₹179 | ₹213 |
+| TCS | ₹0 | — | — | 0 | ₹2330 | ₹2614 |
+| BAJFINANCE | ₹0 | — | — | 0 | ₹1058 | ₹1176 |
 
 > [!info] Exposure: ₹225,148 (217.8% of capital)
 
