@@ -2,7 +2,7 @@
 updated: 2026-08-11
 capital: 103388
 pnl_pct: 3.39
-open_positions: 43
+open_positions: 49
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -60,6 +60,12 @@ tags: [trading, dashboard]
 | BAJFINANCE | ₹0 | — | — | 1 | ₹1058 | ₹1176 |
 | ADANIENT | ₹3013 | — | — | 0 | ₹2918 | ₹3204 |
 | APOLLOHOSP | ₹8801 | — | — | 0 | ₹8570 | ₹9263 |
+| HINDUNILVR | ₹0 | — | — | 0 | ₹2037 | ₹2480 |
+| ICICIPRULI | ₹0 | — | — | 0 | ₹489 | ₹572 |
+| BHARTIARTL | ₹0 | — | — | 0 | ₹1904 | ₹2031 |
+| KOTAKBANK | ₹0 | — | — | 0 | ₹383 | ₹414 |
+| MARUTI | ₹0 | — | — | 0 | ₹13651 | ₹14598 |
+| DRREDDY | ₹0 | — | — | 0 | ₹1165 | ₹1415 |
 
 > [!info] Exposure: ₹290,484 (281.0% of capital)
 
