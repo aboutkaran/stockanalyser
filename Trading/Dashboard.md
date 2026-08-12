@@ -2,7 +2,7 @@
 updated: 2026-08-12
 capital: 103388
 pnl_pct: 3.39
-open_positions: 50
+open_positions: 61
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -67,6 +67,17 @@ tags: [trading, dashboard]
 | MARUTI | ₹0 | — | — | 1 | ₹13651 | ₹14598 |
 | DRREDDY | ₹0 | — | — | 1 | ₹1165 | ₹1415 |
 | BHARTIARTL | ₹1908 | — | — | 0 | ₹1858 | ₹2008 |
+| SBILIFE | ₹0 | — | — | 0 | ₹1806 | ₹1915 |
+| ICICIBANK | ₹0 | — | — | 0 | ₹1405 | ₹1480 |
+| TCS | ₹0 | — | — | 0 | ₹2289 | ₹2614 |
+| TATASTEEL | ₹0 | — | — | 0 | ₹183 | ₹224 |
+| CIPLA | ₹0 | — | — | 0 | ₹1436 | ₹1491 |
+| BPCL | ₹0 | — | — | 0 | ₹310 | ₹330 |
+| HINDUNILVR | ₹0 | — | — | 0 | ₹2040 | ₹2480 |
+| ASIANPAINT | ₹0 | — | — | 0 | ₹2653 | ₹2864 |
+| DRREDDY | ₹0 | — | — | 0 | ₹1155 | ₹1415 |
+| WIPRO | ₹0 | — | — | 0 | ₹180 | ₹213 |
+| TECHM | ₹0 | — | — | 0 | ₹1602 | ₹1687 |
 
 > [!info] Exposure: ₹326,730 (316.0% of capital)
 
