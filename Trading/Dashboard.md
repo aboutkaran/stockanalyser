@@ -2,7 +2,7 @@
 updated: 2026-08-13
 capital: 103388
 pnl_pct: 3.39
-open_positions: 61
+open_positions: 73
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -78,6 +78,18 @@ tags: [trading, dashboard]
 | DRREDDY | ₹0 | — | — | 1 | ₹1155 | ₹1415 |
 | WIPRO | ₹0 | — | — | 1 | ₹180 | ₹213 |
 | TECHM | ₹0 | — | — | 1 | ₹1602 | ₹1687 |
+| ICICIBANK | ₹0 | — | — | 0 | ₹1399 | ₹1480 |
+| NTPC | ₹0 | — | — | 0 | ₹334 | ₹414 |
+| KOTAKBANK | ₹0 | — | — | 0 | ₹385 | ₹414 |
+| BAJFINANCE | ₹0 | — | — | 0 | ₹1065 | ₹1176 |
+| TECHM | ₹0 | — | — | 0 | ₹1602 | ₹1687 |
+| CIPLA | ₹0 | — | — | 0 | ₹1436 | ₹1491 |
+| BPCL | ₹0 | — | — | 0 | ₹309 | ₹330 |
+| INFY | ₹0 | — | — | 0 | ₹1124 | ₹1377 |
+| ASIANPAINT | ₹0 | — | — | 0 | ₹2682 | ₹2864 |
+| MARUTI | ₹0 | — | — | 0 | ₹13742 | ₹14598 |
+| TCS | ₹0 | — | — | 0 | ₹2289 | ₹2614 |
+| WIPRO | ₹0 | — | — | 0 | ₹180 | ₹213 |
 
 > [!info] Exposure: ₹326,730 (316.0% of capital)
 
