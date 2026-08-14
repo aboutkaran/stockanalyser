@@ -2,7 +2,7 @@
 updated: 2026-08-14
 capital: 103388
 pnl_pct: 3.39
-open_positions: 73
+open_positions: 79
 closed_trades: 3
 win_rate: 66.7
 tags: [trading, dashboard]
@@ -90,6 +90,12 @@ tags: [trading, dashboard]
 | MARUTI | ₹0 | — | — | 1 | ₹13742 | ₹14598 |
 | TCS | ₹0 | — | — | 1 | ₹2289 | ₹2614 |
 | WIPRO | ₹0 | — | — | 1 | ₹180 | ₹213 |
+| ITC | ₹0 | — | — | 0 | ₹274 | ₹318 |
+| ASIANPAINT | ₹0 | — | — | 0 | ₹2677 | ₹2864 |
+| NTPC | ₹0 | — | — | 0 | ₹334 | ₹414 |
+| BAJFINANCE | ₹0 | — | — | 0 | ₹1065 | ₹1176 |
+| TECHM | ₹0 | — | — | 0 | ₹1606 | ₹1687 |
+| WIPRO | ₹0 | — | — | 0 | ₹181 | ₹213 |
 
 > [!info] Exposure: ₹326,730 (316.0% of capital)
 
