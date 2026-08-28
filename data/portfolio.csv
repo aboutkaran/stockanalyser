@@ -85,3 +85,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-08-27-BHARTIARTL-intraday,BHARTIARTL,ENTRY,intraday,2026-08-27,1878.3,20,1828.41,1978.07,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 28
 2026-08-27-LT-intraday,LT,ENTRY,intraday,2026-08-27,4027.0,11,3941.65,4197.69,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 48. Strong trend ADX 28
 2026-08-27-HCLTECH-intraday,HCLTECH,ENTRY,intraday,2026-08-27,1282.0,22,1237.96,1370.08,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 28
+2026-08-28-RELIANCE-intraday,RELIANCE,ENTRY,intraday,2026-08-28,1287.0,35,1258.7,1343.61,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 46
+2026-08-28-INFY-intraday,INFY,ENTRY,intraday,2026-08-28,1144.0,24,1103.23,1225.54,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 52
+2026-08-28-ICICIBANK-intraday,ICICIBANK,ENTRY,intraday,2026-08-28,1422.8,31,1391.06,1486.27,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 51
