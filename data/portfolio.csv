@@ -99,3 +99,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-02-BPCL-intraday,BPCL,ENTRY,intraday,2026-09-02,316.55,93,305.81,338.03,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 54
 2026-09-04-TCS-intraday,TCS,ENTRY,intraday,2026-09-04,2310.6,10,2219.27,2493.26,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 47
 2026-09-04-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-04,1020.1,29,986.11,1088.07,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 50. Strong trend ADX 26
+2026-09-07-ICICIBANK-intraday,ICICIBANK,ENTRY,intraday,2026-09-07,1424.6,31,1393.33,1487.14,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 51
+2026-09-07-HCLTECH-intraday,HCLTECH,ENTRY,intraday,2026-09-07,1271.0,19,1220.92,1371.16,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 50
+2026-09-07-TITAN-intraday,TITAN,ENTRY,intraday,2026-09-07,4976.0,8,4855.81,5216.38,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 48. Strong trend ADX 41
