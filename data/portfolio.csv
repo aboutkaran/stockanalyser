@@ -102,3 +102,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-07-ICICIBANK-intraday,ICICIBANK,ENTRY,intraday,2026-09-07,1424.6,31,1393.33,1487.14,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 51
 2026-09-07-HCLTECH-intraday,HCLTECH,ENTRY,intraday,2026-09-07,1271.0,19,1220.92,1371.16,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 50
 2026-09-07-TITAN-intraday,TITAN,ENTRY,intraday,2026-09-07,4976.0,8,4855.81,5216.38,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 48. Strong trend ADX 41
+2026-09-08-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-09-08,420.4,96,410.02,441.17,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 59. Strong trend ADX 71
+2026-09-08-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-08,1009.9,30,977.17,1075.37,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 49
+2026-09-08-EICHERMOT-intraday,EICHERMOT,ENTRY,intraday,2026-09-08,7729.0,4,7522.43,8142.14,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 48
