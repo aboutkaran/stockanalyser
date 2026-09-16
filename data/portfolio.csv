@@ -112,3 +112,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-14-TITAN-intraday,TITAN,ENTRY,intraday,2026-09-14,5009.5,9,4899.34,5229.81,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 50. Strong trend ADX 34
 2026-09-14-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-14,981.5,28,946.4,1051.69,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 26
 2026-09-15-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-09-15,413.85,94,403.24,435.07,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 57. Strong trend ADX 57
+2026-09-16-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-09-16,416.6,92,405.79,438.22,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 58. Strong trend ADX 54
+2026-09-16-DIVISLAB-intraday,DIVISLAB,ENTRY,intraday,2026-09-16,9125.0,3,8806.83,9761.35,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 56. Strong trend ADX 65
+2026-09-16-BAJAJ-AUTO-intraday,BAJAJ-AUTO,ENTRY,intraday,2026-09-16,11583.0,3,11257.47,12234.05,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 45
