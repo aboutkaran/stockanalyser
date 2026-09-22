@@ -121,3 +121,4 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-21-AXISBANK-intraday,AXISBANK,ENTRY,intraday,2026-09-21,1250.0,29,1216.64,1316.72,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 51. Strong trend ADX 27
 2026-09-21-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-21,981.2,30,948.42,1046.76,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 27
 2026-09-21-HEROMOTOCO-intraday,HEROMOTOCO,ENTRY,intraday,2026-09-21,5419.0,5,5235.82,5785.36,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 55. Strong trend ADX 37
+2026-09-22-TITAN-intraday,TITAN,ENTRY,intraday,2026-09-22,4950.5,7,4823.29,5204.92,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 55. Strong trend ADX 38
