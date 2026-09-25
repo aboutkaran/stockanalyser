@@ -126,3 +126,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-23-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-23,997.2,30,964.44,1062.72,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 47
 2026-09-23-JSWSTEEL-intraday,JSWSTEEL,ENTRY,intraday,2026-09-23,1295.0,26,1257.57,1369.86,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 53. Strong trend ADX 31
 2026-09-24-TITAN-intraday,TITAN,ENTRY,intraday,2026-09-24,4837.5,7,4709.55,5093.4,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 46. Strong trend ADX 35
+2026-09-25-HINDALCO-intraday,HINDALCO,ENTRY,intraday,2026-09-25,977.2,30,944.1,1043.4,103388.0,OPEN,,,,,[Rule-scored 7.5/10] RSI healthy at 48
+2026-09-25-JSWSTEEL-intraday,JSWSTEEL,ENTRY,intraday,2026-09-25,1273.9,26,1236.51,1348.69,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 52. Strong trend ADX 28
+2026-09-25-GRASIM-intraday,GRASIM,ENTRY,intraday,2026-09-25,3189.9,11,3104.85,3360.0,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 45. Strong trend ADX 30
