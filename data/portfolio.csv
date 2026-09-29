@@ -131,3 +131,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-09-25-GRASIM-intraday,GRASIM,ENTRY,intraday,2026-09-25,3189.9,11,3104.85,3360.0,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 45. Strong trend ADX 30
 2026-09-28-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-09-28,401.55,94,390.93,422.79,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 46. Strong trend ADX 37
 2026-09-28-GRASIM-intraday,GRASIM,ENTRY,intraday,2026-09-28,3150.0,11,3062.65,3324.7,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 53. Strong trend ADX 31
+2026-09-29-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-09-29,406.0,86,394.4,429.2,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 46. Strong trend ADX 35
+2026-09-29-DIVISLAB-intraday,DIVISLAB,ENTRY,intraday,2026-09-29,9431.0,3,9118.41,10056.18,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 51. Strong trend ADX 45
+2026-09-29-COALINDIA-intraday,COALINDIA,ENTRY,intraday,2026-09-29,425.0,88,413.65,447.71,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 57. Strong trend ADX 30
