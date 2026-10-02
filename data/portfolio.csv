@@ -137,3 +137,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-10-01-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-10-01,418.35,74,404.94,445.17,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 58. Strong trend ADX 34
 2026-10-01-DIVISLAB-intraday,DIVISLAB,ENTRY,intraday,2026-10-01,9249.0,3,8930.87,9885.25,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 45. Strong trend ADX 40
 2026-10-01-DRREDDY-intraday,DRREDDY,ENTRY,intraday,2026-10-01,1206.2,26,1168.35,1281.9,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 53. Strong trend ADX 35
+2026-10-02-KOTAKBANK-intraday,KOTAKBANK,ENTRY,intraday,2026-10-02,418.35,74,404.96,445.13,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 59. Strong trend ADX 34
+2026-10-02-DIVISLAB-intraday,DIVISLAB,ENTRY,intraday,2026-10-02,9249.0,3,8949.03,9848.94,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 50. Strong trend ADX 40
+2026-10-02-DRREDDY-intraday,DRREDDY,ENTRY,intraday,2026-10-02,1206.2,26,1168.52,1281.56,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 55. Strong trend ADX 37
