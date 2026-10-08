@@ -145,3 +145,6 @@ id,symbol,type,source,entry_date,entry_price,qty,stop,target,capital_at_entry,st
 2026-10-05-DRREDDY-intraday,DRREDDY,ENTRY,intraday,2026-10-05,1203.0,27,1166.85,1275.31,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 51. Strong trend ADX 36
 2026-10-06-COALINDIA-intraday,COALINDIA,ENTRY,intraday,2026-10-06,411.65,76,398.63,437.7,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 45. Strong trend ADX 29
 2026-10-07-COALINDIA-intraday,COALINDIA,ENTRY,intraday,2026-10-07,414.5,79,401.87,439.77,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 48. Strong trend ADX 27
+2026-10-08-DIVISLAB-intraday,DIVISLAB,ENTRY,intraday,2026-10-08,9361.0,3,9045.29,9992.42,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 57. Strong trend ADX 35
+2026-10-08-DRREDDY-intraday,DRREDDY,ENTRY,intraday,2026-10-08,1180.0,26,1141.59,1256.82,103388.0,OPEN,,,,,[Rule-scored 8.0/10] RSI healthy at 55. Strong trend ADX 32
+2026-10-08-COALINDIA-intraday,COALINDIA,ENTRY,intraday,2026-10-08,409.35,77,396.48,435.1,103388.0,OPEN,,,,,[Rule-scored 7.0/10] Strong trend ADX 26
